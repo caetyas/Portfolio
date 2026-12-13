@@ -746,6 +746,26 @@
     }
 
     /* ============ RESPONSIVO ============ */
+
+    /* Cenários (diferencial): fundo petróleo pra separar do Sobre (creme) e do Destaque (verde) */
+    .cenarios { background: var(--petroleo) var(--textura); color: var(--bege); }
+    .cenarios .rotulo { color: var(--bege); }
+    .cenarios .rotulo::before { background: var(--bege); }
+    .cenarios .titulo-secao, .cenarios .titulo-secao em { color: #f3eee9; }
+    .cenarios .cabeca-secao .apoio { color: rgba(232, 220, 201, .82); }
+    .cenarios-grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
+    .cenario .midia { aspect-ratio: 3 / 4; }
+    .cenario-nome { margin: 12px 0 0; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--bege); }
+    .cenarios-combina { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: clamp(32px, 4vw, 48px); }
+    .cenarios-combina p { margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+    .cenarios-combina ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .cenarios-combina li { border: 1px solid rgba(232, 220, 201, .5); border-radius: 999px; padding: 8px 14px; font-size: .85rem; }
+    @media (max-width: 980px) { .cenarios-grade { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) {
+      .cenarios-grade { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      .cenarios-grade::-webkit-scrollbar { display: none; }
+      .cenario { scroll-snap-align: start; }
+    }
     @media (max-width: 980px) {
       .capa-grade, .sobre-grade, .contato-grade { grid-template-columns: 1fr; }
       .capa-foto { max-width: 460px; height: auto; min-height: 0; aspect-ratio: 4 / 5; }
@@ -1115,6 +1135,7 @@
       <nav id="navegacao" aria-label="Navegação principal">
         <ul>
           <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#cenarios">Cenários</a></li>
           <li><a href="#destaques">Destaques</a></li>
           <li><a href="#funil">Funil</a></li>
           <li><a href="#trabalhos">Trabalhos</a></li>
@@ -1197,7 +1218,7 @@
           <h2 id="titulo-sobre">Produto bom merece uma <em>história</em> à altura.</h2>
           <p>Prazer, me chamo Yasmin Caetano, sou criadora de conteúdo UGC e influenciadora. Crio conteúdos transformando experiências reais em vídeos que geram identificação e influenciam a decisão de compra.</p>
           <p>Minha base vem da maquiagem artística: o olhar treinado pra luz, textura e composição entra em cada roteiro que escrevo. É assim que transformo um produto em conceito visual, com cenário, referência e narrativa, e mostro o que existe além da embalagem.</p>
-          <p>Moro perto do mar, em Natal RN, e estudo nutrição. São detalhes que entram nos meus roteiros como conexão real, não como enfeite.</p>
+          <p>E moro no litoral de Natal RN. Praia, falésia, pôr do sol e mesa ao ar livre são o meu estúdio, com luz natural o ano inteiro. Olhar de artista e cenário de litoral: é isso que seu produto ganha comigo.</p>
 
           <ul class="promessas">
             <li><b>01</b><span>Roteiro aprovado por você antes de gravar</span></li>
@@ -1206,6 +1227,53 @@
           </ul>
 
           <p class="assinatura">Yasmin Caetano<small>UGC Creator</small></p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ CENÁRIOS: o diferencial (olhar de artista + litoral) ============
+         Para trocar uma foto, substitua o arquivo em fotos/cenarios/ (mesmo nome, formato 3:4). -->
+    <section class="cenarios" id="cenarios" aria-labelledby="titulo-cenarios">
+      <div class="container">
+        <div class="cabeca-secao revelar">
+          <div>
+            <p class="rotulo">Meu diferencial</p>
+            <h2 class="titulo-secao" id="titulo-cenarios">Estética de artista, cenário de <em>litoral</em>.</h2>
+          </div>
+          <p class="apoio">A maquiagem artística me deu o olhar pra luz, textura e composição. O litoral de Natal me dá o cenário. Seu produto ganha os dois, sem estúdio e sem cenário montado.</p>
+        </div>
+        <ul class="cenarios-grade">
+          <li class="cenario revelar">
+            <div class="midia"><img src="fotos/cenarios/pe-na-areia.webp" alt="Yasmin em vestido azul-marinho na beira da praia, com o Morro do Careca ao fundo" width="900" height="1200" loading="lazy"></div>
+            <p class="cenario-nome">Pé na areia</p>
+          </li>
+          <li class="cenario revelar">
+            <div class="midia"><img src="fotos/cenarios/mesa-ao-ar-livre.webp" alt="Prato de camarão com arroz e farofa em cumbuca de barro sobre folha de bananeira" width="900" height="1200" loading="lazy"></div>
+            <p class="cenario-nome">Mesa ao ar livre</p>
+          </li>
+          <li class="cenario revelar">
+            <div class="midia"><img src="fotos/cenarios/bar-vista-mar.webp" alt="Yasmin segurando um drink em um bar com vista pro mar" width="900" height="1200" loading="lazy"></div>
+            <p class="cenario-nome">Bar com vista pro mar</p>
+          </li>
+          <li class="cenario revelar">
+            <div class="midia"><img src="fotos/cenarios/falesia-coqueiral.webp" alt="Coqueiros e cactos à beira de uma praia com mar azul" width="900" height="1200" loading="lazy"></div>
+            <p class="cenario-nome">Falésia e coqueiral</p>
+          </li>
+          <li class="cenario revelar">
+            <div class="midia"><img src="fotos/cenarios/por-do-sol.webp" alt="Yasmin de vestido colorido em um deck na praia ao pôr do sol" width="900" height="1200" loading="lazy"></div>
+            <p class="cenario-nome">Pôr do sol</p>
+          </li>
+          <li class="cenario revelar">
+            <div class="midia"><img src="fotos/cenarios/jardim-tropical.webp" alt="Yasmin sentada à mesa em um jardim tropical com palmeiras" width="900" height="1200" loading="lazy"></div>
+            <p class="cenario-nome">Jardim tropical</p>
+          </li>
+        </ul>
+        <div class="cenarios-combina revelar">
+          <p>Combina com</p>
+          <ul>
+            <li>Moda praia</li><li>Protetor solar</li><li>Óculos</li><li>Haircare</li><li>Bebidas</li><li>Gastronomia</li>
+          </ul>
         </div>
       </div>
     </section>
