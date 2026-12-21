@@ -133,6 +133,28 @@
   .assinatura { font-family: var(--mao); font-weight: 700; font-size: 2.4rem; color: var(--bordo); margin-top: 18px; transform: rotate(-3deg); display: inline-block; }
 
 
+  /* ===== OLHAR DE ARTISTA + DESTINO ===== */
+  @media (min-width: 761px) { .olhar-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); } }
+  .olhar-foto { position: relative; margin: 0 0 26px; }
+  .olhar-foto .grande { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 28px; border: 8px solid var(--areia); box-shadow: var(--sombra); transform: rotate(2deg); max-height: calc(100vh - var(--topo) - 120px); }
+  .olhar-make { position: absolute; left: -22px; bottom: -26px; width: 42%; background: #fffdf8; padding: 8px 8px 6px; border-radius: 10px; box-shadow: var(--sombra); transform: rotate(-6deg); text-align: center; }
+  .olhar-make img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 5px; }
+  .olhar-make span { font-family: var(--mao); font-weight: 700; font-size: 1.2rem; line-height: 1.3; color: var(--bordo); }
+  .olhar .promessas li { background: var(--areia); font-weight: 400; color: var(--tinta-suave); align-items: flex-start; }
+  .olhar .promessas b { display: block; color: var(--tinta); }
+  .destino { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; text-align: left; }
+  .destino li { background: var(--areia); border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); position: relative; }
+  .destino li::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: repeating-linear-gradient(90deg, var(--cor) 0 18px, #fff 18px 36px); }
+  .destino li:nth-child(odd) { --cor: var(--amarelo); } .destino li:nth-child(even) { --cor: var(--coral); }
+  .destino img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .destino div { padding: 14px 16px 18px; }
+  .destino h3 { font-size: 1.2rem; }
+  .destino p { font-family: var(--mao); font-weight: 700; font-size: 1.3rem; line-height: 1.15; color: var(--azul-escuro); margin-top: 6px; }
+  .destino-nota { margin: 24px auto 0; max-width: 62ch; color: var(--tinta-suave); }
+  @media (min-width: 961px) { .destino { margin-top: 24px; } .destino img { aspect-ratio: 1; object-position: 50% 62%; } #destino { padding-top: 90px; padding-bottom: 40px; } .destino-nota { margin-top: 18px; } }
+  @media (max-width: 960px) { .destino { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .destino div { padding: 12px 12px 14px; } .destino h3 { font-size: 1.05rem; } .destino p { font-size: 1.15rem; } }
+  @media (max-width: 760px) { .olhar .olhar-foto { max-width: 330px; margin: 0 auto 26px; } .olhar-foto .grande { max-height: none; } .olhar-make { left: -6px; } }
+
   /* ===== 3. DESTAQUES (vitrine com abas) ===== */
   .vitrine { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; margin-top: 26px; }
   .vitrine-video { position: relative; border: 6px solid var(--branco); padding: 0; border-radius: 28px; overflow: hidden; background: var(--azul); box-shadow: var(--sombra); height: min(540px, calc(100vh - var(--topo) - 250px)); min-height: 360px; aspect-ratio: 9/16; transform: rotate(-2deg); transition: transform .25s; }
@@ -201,8 +223,6 @@
   .estrat ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
   .estrat li { padding-left: 20px; position: relative; }
   .estrat li::before { content: "☀"; position: absolute; left: 0; color: var(--amarelo); }
-  .estrat .sem { background: var(--coral-claro); border-radius: 12px; padding: 8px 12px; color: var(--tinta); font-size: .88rem; }
-  .estrat .sem b { color: var(--coral); }
   .valor-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 50px); align-items: center; margin-top: 30px; }
   .nota-fiscal { background: #fffdf8; border-radius: 6px; padding: 24px 24px 20px; box-shadow: var(--sombra); position: relative; transform: rotate(-1deg); }
   .nf-tit { font-family: var(--mao); font-size: 1.7rem; color: var(--azul-escuro); line-height: 1; margin-bottom: 10px; }
@@ -452,6 +472,25 @@
   </div>
 </section>
 
+<section class="tela olhar" id="olhar" style="background:var(--branco)">
+  <div class="wrap sobre-grid olhar-grid">
+    <div>
+      <p class="chapeu">Meu diferencial</p>
+      <h2>Olhar de artista pra mostrar o que <em>a foto do site não mostra.</em></h2>
+      <p class="lead">Eu venho da maquiagem artística: luz, textura e composição são o que eu enxergo primeiro. Na hospedagem de vocês, isso vira cena que dá vontade de estar ali.</p>
+      <ul class="promessas">
+        <li><span>☀</span><div><b>A luz certa de cada canto</b>O quarto de manhã, a piscina ao meio-dia, a varanda no fim de tarde.</div></li>
+        <li><span>🎨</span><div><b>Textura que dá pra sentir</b>O lençol, a rede, a madeira, o café saindo quente.</div></li>
+        <li><span>📸</span><div><b>Vídeo e foto na mesma estadia</b>A mesma luz e o mesmo clima no anúncio, no site e no Booking.</div></li>
+      </ul>
+    </div>
+    <figure class="olhar-foto">
+      <img class="grande" src="img/olhar-luz.webp" alt="Yasmin de vestido laranja e rosa num mirante de madeira, com o mar e o céu do pôr do sol ao fundo" loading="lazy">
+      <figcaption class="olhar-make"><img src="img/olhar-make.webp" alt="Maquiagem artística de tigresa feita pela Yasmin" loading="lazy"><span>make feita por mim</span></figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- ============ 3. CONTEÚDOS DE DESTAQUE ============ -->
 <section class="destaques tela" id="destaques" style="background:var(--azul-claro)">
   <div class="wrap">
@@ -502,7 +541,6 @@
         <p class="objetivo">Fazer quem nunca ouviu falar de vocês parar de rolar a tela e se imaginar aí.</p>
         <div><h4>Por que funciona</h4><p>Ninguém escolhe uma viagem pela razão primeiro: a pessoa sente vontade e só depois procura motivos. Esse vídeo vende a sensação, não a estrutura.</p></div>
         <div><h4>O que tem nesse vídeo</h4><ul><li>Câmera em primeira pessoa (POV): quem assiste se sente dentro da cena</li><li>Sons reais: água, passos, xícara, mar</li><li>Ritmo calmo e luz bonita, sem falar de preço</li><li>Momentos que todo mundo quer viver: acordar sem pressa, café na varanda, pôr do sol</li></ul></div>
-        <p class="sem"><b>Se faltar:</b> o anúncio só alcança quem já conhece vocês, e os hóspedes novos param de chegar.</p>
       </div>
     </article>
     <div class="carrossel"><div class="refs-grandes"><button type="button" class="ref" data-arquivo="vid/desejo-1.mp4" aria-label="Assistir referência 1 de Desejo"><img src="vid/desejo-1.jpg" alt="" loading="lazy"><span class="tag-ref">referência</span><span class="toque-aviso">toque pra assistir</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button><button type="button" class="ref" data-arquivo="vid/desejo-2.mp4" aria-label="Assistir referência 2 de Desejo"><img src="vid/desejo-2.jpg" alt="" loading="lazy"><span class="tag-ref">referência</span><span class="toque-aviso">toque pra assistir</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button><button type="button" class="ref" data-arquivo="vid/desejo-3.mp4" aria-label="Assistir referência 3 de Desejo"><img src="vid/desejo-3.jpg" alt="" loading="lazy"><span class="tag-ref">referência</span><span class="toque-aviso">toque pra assistir</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><div class="car-nav"><button type="button" class="car-ant" aria-label="Vídeo anterior">←</button><span class="car-cont">1 de 3</span><button type="button" class="car-prox" aria-label="Próximo vídeo">→</button></div></div>
@@ -519,7 +557,6 @@
         <p class="objetivo">Responder as dúvidas que fazem a pessoa fechar a aba e ir pra outra pousada, antes que ela pergunte.</p>
         <div><h4>Por que funciona</h4><p>Quem já se interessou começa a desconfiar: “será que é tudo isso?”, “o quarto é igual à foto?”. Ver uma pessoa real mostrando tudo, sem cara de propaganda, derruba essa desconfiança.</p></div>
         <div><h4>O que tem nesse vídeo</h4><ul><li>Uma dúvida real logo no começo: “é perto da praia?”</li><li>Tour mostrando o que a foto não mostra: banheiro, café, distâncias</li><li>Fala natural, de hóspede pra hóspede</li><li>Um detalhe que surpreende e faz a pessoa salvar e mandar pra alguém</li></ul></div>
-        <p class="sem"><b>Se faltar:</b> a pessoa sente vontade, mas compara com a concorrente e escolhe quem parece mais seguro.</p>
       </div>
     </article>
     <div class="carrossel"><div class="refs-grandes"><button type="button" class="ref" data-arquivo="vid/confianca-1.mp4" aria-label="Assistir referência 1 de Confiança"><img src="vid/confianca-1.jpg" alt="" loading="lazy"><span class="tag-ref">referência</span><span class="toque-aviso">toque pra assistir</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button><button type="button" class="ref" data-arquivo="vid/confianca-2.mp4" aria-label="Assistir referência 2 de Confiança"><img src="vid/confianca-2.jpg" alt="" loading="lazy"><span class="tag-ref">referência</span><span class="toque-aviso">toque pra assistir</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button><button type="button" class="ref" data-arquivo="vid/confianca-3.mp4" aria-label="Assistir referência 3 de Confiança"><img src="vid/confianca-3.jpg" alt="" loading="lazy"><span class="tag-ref">referência</span><span class="toque-aviso">toque pra assistir</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><div class="car-nav"><button type="button" class="car-ant" aria-label="Vídeo anterior">←</button><span class="car-cont">1 de 3</span><button type="button" class="car-prox" aria-label="Próximo vídeo">→</button></div></div>
@@ -536,7 +573,6 @@
         <p class="objetivo">Dar o empurrão final pra quem já quer ir e só precisa de um motivo pra reservar agora.</p>
         <div><h4>Por que funciona</h4><p>Quem viu os outros vídeos não precisa ser convencido de novo. Precisa de clareza (quanto custa, o que inclui, como reservar) e de um motivo pra não deixar pra depois.</p></div>
         <div><h4>O que tem nesse vídeo</h4><ul><li>Gancho direto com preço ou benefício</li><li>3 motivos rápidos, em lista</li><li>Prova: o que está incluso, avaliações, distância</li><li>Chamada clara: “chama no direct”, “últimas datas de dezembro”</li></ul></div>
-        <p class="sem"><b>Se faltar:</b> vocês geram vontade e confiança, mas a reserva fica pra “um dia” e vai pra quem pediu primeiro.</p>
       </div>
     </article>
     <div class="carrossel"><div class="refs-grandes"><button type="button" class="ref" data-arquivo="vid/decisao-1.mp4" aria-label="Assistir referência 1 de Decisão"><img src="vid/decisao-1.jpg" alt="" loading="lazy"><span class="tag-ref">referência</span><span class="toque-aviso">toque pra assistir</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button><button type="button" class="ref" data-arquivo="vid/decisao-2.mp4" aria-label="Assistir referência 2 de Decisão"><img src="vid/decisao-2.jpg" alt="" loading="lazy"><span class="tag-ref">referência</span><span class="toque-aviso">toque pra assistir</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button><button type="button" class="ref" data-arquivo="vid/decisao-3.mp4" aria-label="Assistir referência 3 de Decisão"><img src="vid/decisao-3.jpg" alt="" loading="lazy"><span class="tag-ref">referência</span><span class="toque-aviso">toque pra assistir</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><div class="car-nav"><button type="button" class="car-ant" aria-label="Vídeo anterior">←</button><span class="car-cont">1 de 3</span><button type="button" class="car-prox" aria-label="Próximo vídeo">→</button></div></div>
@@ -553,6 +589,21 @@
     <ol class="passos">
       <li>Conversa</li><li>Roteiro aprovado</li><li>Estadia completa</li><li>Edição</li><li>Entrega no Drive</li>
     </ol>
+  </div>
+</section>
+
+<section class="tela centro" id="destino" style="background:var(--branco)">
+  <div class="wrap">
+    <p class="chapeu">O destino vende junto</p>
+    <h2>O hóspede não reserva <em>só o quarto.</em></h2>
+    <p class="lead">Ele reserva os dias que vai viver aí. Por isso eu também mostro o que existe em volta da hospedagem e coloco vocês no roteiro da viagem.</p>
+    <ul class="destino">
+      <li><img src="img/cen-pontanegra.webp" alt="Yasmin na beira da praia de Ponta Negra com o Morro do Careca ao fundo" loading="lazy"><div><h3>Ponta Negra</h3><p>“Fim de tarde com o Morro do Careca de fundo.”</p></div></li>
+      <li><img src="img/cen-cajueiro.webp" alt="Yasmin de vestido verde diante dos galhos do Cajueiro de Pirangi" loading="lazy"><div><h3>Cajueiro de Pirangi</h3><p>“O passeio que todo mundo quer contar que fez.”</p></div></li>
+      <li><img src="img/cen-lagoa.webp" alt="Lagoa de água transparente com céu azul" loading="lazy"><div><h3>Lagoas</h3><p>“Água transparente pra passar o dia sem pressa.”</p></div></li>
+      <li><img src="img/cen-mesa.webp" alt="Yasmin com um drink na mão num bar com vista pro mar" loading="lazy"><div><h3>Mesa com vista pro mar</h3><p>“Onde almoçar sem sair de perto da praia.”</p></div></li>
+    </ul>
+    <p class="destino-nota">Esses são daqui de Natal. Se a hospedagem fica em outro lugar, monto o roteiro com o que tem de melhor em volta de vocês.</p>
   </div>
 </section>
 
@@ -634,6 +685,7 @@
           <details><summary>Preciso que você poste no seu perfil?</summary><p>Não precisa: o conteúdo é pra hospedagem usar nos próprios canais. Se quiserem, faço stories durante a estadia e post em collab, sem custo.</p></details>
           <details><summary>Quem vai com você?</summary><p>Depende da vibe do lugar. Em hospedagem romântica vou com o meu namorado; em hotel de família, a cena é de família. Ninguém vai só pra segurar a câmera.</p></details>
           <details><summary>Quem escolhe as datas e quantas diárias?</summary><p>Vocês escolhem as datas. Em geral, 2 diárias dão conta de uma pousada; hotéis e resorts maiores pedem 3.</p></details>
+          <details><summary>E se chover durante a estadia?</summary><p>A gente ajusta a ordem: gravo primeiro o quarto, o café e as áreas internas, e deixo a parte externa pra quando o sol abrir. Por isso o roteiro já sai com um plano pra dia de chuva.</p></details>
           <details><summary>Pagamento e uso de imagem</summary><p>50% pra fechar e 50% na entrega. Uso vitalício nas redes e no site; em anúncio, pelo prazo do pacote. Ninguém aparece sem autorização.</p></details>
         </div>
       </div>
